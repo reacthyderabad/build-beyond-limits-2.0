@@ -25,7 +25,7 @@ It feels like having an entire startup leadership team working for you — insta
 
 ---
 
-## 🎯 Problem Statement
+## 🎯 User Problem
 
 Most first-time founders lack access to experienced advisors, investors, and domain experts. Getting honest, multi-perspective feedback on a startup idea is expensive and time-consuming. VentureMind AI democratizes this access — giving every founder a boardroom on demand.
 
