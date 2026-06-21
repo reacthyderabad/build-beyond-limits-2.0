@@ -2,7 +2,7 @@
 
 ## Attendee/Team Details
 
-**Team Name:** Tech Geeks
+**Team Name:** Neural Nexus
 
 **Members:**
 
@@ -18,7 +18,7 @@ https://github.com/JAWAD018/Semantic-Cache
 
 **Problem Statement 1**
 
-**LiteLLM — Add native Valkey support for caching, rate limiting, and semantic cache #21**
+**LiteLLM — Add native Valkey support for caching, rate limiting, and semantic cache**
 
 ---
 
