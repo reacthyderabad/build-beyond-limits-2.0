@@ -1,0 +1,178 @@
+# QuizHub AI
+ 
+---
+ 
+## Attendee/Team Details
+ 
+**Team Name:** Team Veera & Teja
+ 
+**Member 1**
+
+- **Name:** Veera Shankar Udu
+
+- **GitHub Username:** veerashankarudu
+
+- **LinkedIn Profile:** <add your LinkedIn URL>
+ 
+**Member 2**
+
+- **Name:** Teja Krishna B
+
+- **GitHub Username:** <your GitHub username>
+
+- **LinkedIn Profile:** <add your LinkedIn URL>
+ 
+**GitHub Project Repository:** https://github.com/veerashankarudu/React_Hyderbad_Vercel
+ 
+---
+ 
+## Problem Statement Selected
+ 
+<Pick the exact title from PROBLEM_STATEMENTS.md in the hackathon repo — paste it verbatim here>
+ 
+---
+ 
+## Project Description
+ 
+QuizHub AI is an enterprise-grade MCQ (Multiple Choice Question) lifecycle platform built for Valkey's internal learning ecosystem. It lets Subject Matter Experts (SMEs) create, review, and manage MCQs through an AI-assisted, governed workflow with role-based access, bulk operations, proctored assessments, live Kahoot-style quizzes, and 7-language support.
+ 
+Every MCQ moves through a controlled lifecycle: **DRAFT → READY_FOR_REVIEW → UNDER_REVIEW → APPROVED / REJECTED**, ensuring quality, consistency, and a full audit trail.
+ 
+- **Who it's for:** Learning teams, SMEs, reviewers, and admins inside enterprise training programs.
+
+- **Problem solved:** Manual MCQ creation is slow, inconsistent, and ungoverned. QuizHub AI standardises the lifecycle, removes duplicates with AI, accelerates authoring with AI generation, and makes quality measurable.
+ 
+---
+ 
+## Approach
+ 
+- Modelled the MCQ lifecycle as an explicit state machine enforced server-side.
+
+- Designed role-based UX (Admin vs SME) with strict RBAC at both React routes and Spring `@PreAuthorize`.
+
+- Built an AI layer (Spring AI + GPT-4o-mini) for generation, distractor creation, quality scoring, semantic duplicate detection, and screenshot-to-MCQ extraction.
+
+- Added a Kahoot-style **Live Quiz Battle** mode over WebSocket (STOMP/SockJS) with real-time leaderboard, host controls, and reconnect support.
+
+- Production-grade infra: Redis (with Caffeine auto-fallback), Prometheus + Grafana (auto-provisioned dashboard), structured JSON logs, request correlation IDs, and an MCP server so AI agents (Claude/Copilot) can query the platform.
+ 
+---
+ 
+## Tech Stack and Tools Used
+ 
+**Frontend:** React 19, React Router 7, Axios, i18next (7 languages incl. Urdu RTL), React Toastify, html2canvas
+
+**Backend:** Java 17, Spring Boot 3.2.5, Spring Security 6, Spring Data JPA, Spring AI 1.0, Spring Cache, Spring WebSocket (STOMP/SockJS), JWT (JJWT), Apache POI, OpenCSV, Springdoc OpenAPI
+
+**Database:** MySQL 8.x (Hibernate L1 cache enabled)
+
+**Cache:** Redis 7 (primary) → Caffeine (auto-fallback if Redis unavailable)
+
+**AI Tools/API:** OpenAI GPT-4o-mini via Spring AI, Lingva + MyMemory (translation), Vision API (screenshot-to-MCQ)
+
+**Observability:** Prometheus, Grafana (auto-provisioned dashboard), Micrometer, Logstash Logback Encoder (JSON logs), optional Datadog OTLP
+
+**MCP Server:** Spring Boot 3.4.1 + Spring AI MCP 1.0 (8 tools registered, SSE on :8085)
+
+**Cloud/Deployment:** Docker Compose (local + observability stack)
+
+**Other Tools:** GitHub Copilot, Maven, npm, Postman, Swagger UI, JUnit 5, Mockito, Jest, React Testing Library
+ 
+---
+ 
+## Key Features
+ 
+1. Full MCQ lifecycle with AI assistance — generation, distractor creation, quality scoring, semantic duplicate detection, screenshot-to-MCQ
+
+2. Live Quiz Battle (Kahoot-style) — 6-digit PIN, real-time WebSocket leaderboard, host controls, team mode, reconnect
+
+3. Proctored assessments — tab-switch + fullscreen-exit detection, screenshot capture on violation, 3-strike auto-submit
+
+4. Role-based admin/SME workflow — assign reviewers, audit log, master data, reviewer metrics with SLA breach tracking
+
+5. 7-language i18n (English, Hindi, French, Kannada, Telugu, German, Urdu RTL) with Lingva → MyMemory fallback for dynamic content
+
+6. Production observability — Prometheus + Grafana auto-provisioned, 25 business metrics, structured JSON logs, X-Request-Id correlation
+
+7. AI Studio — Code→MCQ generator, AI rewrite, personalised learning paths, Smart Interview Kit (resume → tailored questions)
+
+8. MCP server — exposes 8 tools so Claude Desktop / GitHub Copilot can query the platform
+ 
+---
+ 
+## What is Working?
+ 
+- All 450 features end-to-end (auth, MCQ lifecycle, bulk upload, AI generation, live quiz battle, proctored quizzes, leaderboard, analytics, RBAC, i18n)
+
+- 2,029 automated tests passing (1,072 backend + 957 frontend); 92.5% backend coverage, 80.37% frontend coverage
+
+- Redis ↔ Caffeine auto-fallback, Prometheus/Grafana dashboard, JSON logs, MCP server
+
+- One-command startup: `bash start.sh` brings up MySQL DB, observability stack, backend, and frontend
+ 
+## What is Still in Progress?
+ 
+- Cloud deployment (currently local-first via Docker Compose)
+
+- Mobile-native apps (web is mobile-responsive, but native iOS/Android not started)
+
+- Expanded language coverage beyond the current 7
+
+- Additional AI providers (currently OpenAI only)
+ 
+---
+ 
+## Screenshots or Demo
+ 
+**Deployed Link:** <add if deployed, else write "Local only — see setup instructions in repo README">
+
+**Demo Video Link:** <add YouTube/Loom link>
+
+**Screenshots:** See the `demo-shots/` folder in the project repository.
+ 
+---
+ 
+## Challenges Faced
+ 
+- Designing a state machine that's strict enough to prevent invalid transitions but flexible enough for admin overrides.
+
+- Real-time WebSocket reconnection for the Live Quiz Battle — handling host disconnect, participant rejoin, and score consistency.
+
+- Semantic duplicate detection thresholds — tuning ≥10% flag / ≥30% block to balance false positives vs missed duplicates.
+
+- Graceful degradation when Redis or OpenAI is unavailable — app must remain fully usable.
+ 
+## Learnings
+ 
+- Spring AI 1.0 patterns for production AI integration with fallbacks.
+
+- Auto-provisioning Grafana dashboards via Docker Compose for zero-touch observability.
+
+- Designing for resilience: cache fallback, translation fallback, AI fallback — all silent and automatic.
+
+- Pre-declaring Prometheus metrics so Grafana panels show 0 instead of "no data" on first boot.
+ 
+---
+ 
+## Future Improvements
+ 
+- Deploy to Azure / GCP with managed Redis + MySQL.
+
+- Add OAuth2/SSO (Google, Microsoft Entra).
+
+- More AI providers (Anthropic, local LLMs via Ollama).
+
+- Native mobile apps.
+
+- Multi-tenant support.
+ 
+---
+ 
+## Final Note
+ 
+QuizHub AI was built to be **production-grade, not just a demo** — 450 features, 2,029 automated tests, full observability stack, MCP server for AI agent integration, and a documented graceful-degradation strategy for every external dependency.
+ 
+Built with ❤️ by Team Veera & Teja for **Build Beyond Limits 2.0** — Powered by Valkey, Hosted by React Hyderabad.
+GitHub - veerashankarudu/React_Hyderbad_Vercel
+Contribute to veerashankarudu/React_Hyderbad_Vercel development by creating an account on GitHub.
+ 
