@@ -41,3 +41,8 @@ bash
 npm run dev
 Open http://localhost:3000 in your browser.
 Access the Live Valkey Dashboard at http://localhost:3000/#dashboard.
+
+
+Git repo:https://github.com/Jaithra2104/Valkeycommerce.git
+
+check it for the project code
