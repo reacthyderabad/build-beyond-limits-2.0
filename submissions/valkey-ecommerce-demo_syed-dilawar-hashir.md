@@ -25,8 +25,11 @@ Copy the template below into your new file and fill in the details.
 Add all the names of all the team members if you are participating in teams.
 
 **Name:** Syed Dilawar Hashir
-**GitHub Username:** SYedHashirGit
+**Name:** Syed Roshan Munazzir
+**GitHub Username:** SyedHashirGit
+**GitHub Username:** SyedRoshan1526
 **LinkedIn Profile:** https://www.linkedin.com/in/syed-dilawar-hashir-9684a7394/
+**LinkedIn Profile:** https://www.linkedin.com/in/syed-roshan-1188b136b/
 **GitHub Project Repository:** https://github.com/SyedHashirGit/build-beyond-limits-2.0/tree/Valkey-E-Commerce-Demo_Syed-Dilawar-Hashir
 
 ---
