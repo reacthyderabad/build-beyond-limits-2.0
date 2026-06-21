@@ -1,183 +1,162 @@
-# Project Submission Template
-
-Create a new file inside the `submissions/` folder using this naming format:
-
-```txt
-projectname_attendeeName.md
-```
-
-Example:
-
-```txt
-ai-sales-copilot_shlok-srivastava.md
-```
-
-Copy the template below into your new file and fill in the details.
-
----
-
 # Project Name
 
-Write your project name here.
+Interview Royale – AI-Powered Real-Time Hiring Battle Arena Powered by Valkey
 
 ---
 
 ## Attendee/Team Details
 
-Add all the names of all the team members if you are participating in teams.
+**Team Name:** Interview Royale
 
-**Name:** Your full name
-**GitHub Username:** Your GitHub username
-**LinkedIn Profile:** Your LinkedIn profile link
-**GitHub Project Repository:** Your project repository link
+**Name:** Navya Myadarapu
+**GitHub Username:** Navya07-18
+**LinkedIn Profile:** https://www.linkedin.com/in/navya-myadarapu-a14920303/
+
+**Name:** H. Pruthvi Raj
+**GitHub Username:** puthviraj2114
+**LinkedIn Profile:** www.linkedin.com/in/harsurpruthviraj
+
+**Name:** G. Sreehitha
+**GitHub Username:** sreehitha0408
+**LinkedIn Profile:** https://www.linkedin.com/in/sreehitha-govardhanagiri-b93918303?utm_source=share_via&utm_content=profile&utm_medium=member_android
+
+**GitHub Project Repository:** https://github.com/Navya07-18/Interview-Royale
 
 ---
 
 ## Problem Statement Selected
 
-Mention the title of the problem statement you selected.
+Problem Statement #61
 
-Choose one:
-
-```txt
-Problem statement 1
-```
-
-or
-
-```txt
-Problem statement 2
-```
+Kahoot-like Quiz Game — Build a real-time multiplayer quiz game using Valkey for game state, player scores, leaderboards, and pub/sub for live question broadcasting.
 
 ---
 
 ## Project Description
 
-Briefly explain what your project does.
+Interview Royale is an AI-powered real-time hiring battle arena built on top of the Kahoot-style multiplayer game challenge. Instead of general trivia questions, participants compete in interview-focused challenges covering Aptitude, Data Structures & Algorithms, DBMS, Operating Systems, Computer Networks, and HR rounds.
 
-Try to answer:
+The platform helps students, job seekers, and placement aspirants evaluate their skills in a competitive environment while receiving instant rankings and performance insights.
 
-* What is the project about?
-* Who is it for?
-* What problem does it solve?
-* How does it help the user?
-
-Write your answer here.
+Valkey serves as the real-time engine powering synchronization, leaderboards, player sessions, caching, and anti-cheat mechanisms.
 
 ---
 
 ## Approach
 
-Explain how you approached the problem.
+We approached the Kahoot-style multiplayer quiz challenge by adapting it to solve a real-world problem: interview preparation and hiring readiness.
 
-You can include:
+Our design focuses on creating an engaging competitive experience where multiple participants can join a battle room, answer synchronized interview questions, and compete on a live leaderboard.
 
-* How you understood the problem
-* What user flow you designed
-* What features you decided to build
-* How AI is used in your solution
-* What makes your approach useful or different
+The user flow consists of:
 
-Write your answer here.
+1. Creating or joining a battle room.
+2. Participating in real-time interview rounds.
+3. Receiving synchronized questions.
+4. Submitting answers within a time limit.
+5. Viewing live rankings.
+6. Receiving AI-powered explanations and performance analysis.
+
+To enhance the experience, we integrated Valkey's real-time capabilities and AI-generated interview content, making the platform both educational and engaging.
 
 ---
 
 ## Tech Stack and Tools Used
 
-Mention the tools, technologies, frameworks, and platforms you used.
+**Frontend:** React, Vite, Tailwind CSS, Socket.IO Client
 
-Example:
+**Backend:** FastAPI, Python
 
-**Frontend:** React, Next.js, HTML, CSS, Tailwind, Material UI
-**Backend:** Node.js, Express, FastAPI, Django, Flask
-**Database:** MongoDB, PostgreSQL, Firebase, Supabase
-**AI Tools/API:** OpenAI, Gemini, Claude, LangChain, Hugging Face, local LLMs
-**Cloud/Deployment:** Vercel, Netlify, Render, Railway, AWS, GCP
-**Other Tools:** Cursor, GitHub Copilot, Figma, Postman, Docker
+**Database:** Valkey
 
-Fill your details below:
+**AI Tools/API:** Gemini API / OpenAI API
 
-**Frontend:**
-**Backend:**
-**Database:**
-**AI Tools/API:**
-**Cloud/Deployment:**
-**Other Tools:**
+**Cloud/Deployment:** Docker, Docker Compose
+
+**Other Tools:** GitHub, Postman, Antigravity, VS Code
 
 ---
 
 ## Key Features
 
-List the key features of your project.
-
-Example:
-
-1. Feature one
-2. Feature two
-3. Feature three
-
-Write your features here:
-
-1.
-2.
-3.
+1. Real-time multiplayer interview battles
+2. Live leaderboard powered by Valkey Sorted Sets
+3. Synchronized question delivery using Valkey Pub/Sub
+4. Session persistence using Valkey Sessions
+5. AI-generated interview questions
+6. AI-powered answer explanations
+7. Skill-gap analysis dashboard
+8. Anti-cheat rate limiting
+9. Performance analytics and ranking system
 
 ---
 
 ## What is Working?
 
-Mention what is currently working in your project.
-
-This is important even if your project is incomplete.
-
-Write your answer here.
+* Room creation and joining
+* Multiplayer battle flow
+* Real-time leaderboard updates
+* Valkey integration
+* Question synchronization
+* Session management
+* Quiz timer and scoring system
 
 ---
 
 ## What is Still in Progress?
 
-Mention what you are still building or planning to improve.
-
-Write your answer here.
+* Advanced analytics dashboard
+* Enhanced AI feedback system
+* Additional interview categories
+* Recruiter view and reporting
+* Improved UI polish and animations
 
 ---
 
 ## Screenshots or Demo
 
-Add screenshots, demo video link, or deployed project link if available.
+**Deployed Link:** To be added
 
-**Deployed Link:**
-**Demo Video Link:**
-**Screenshots:**
+**Demo Video Link:** To be added
+
+**Screenshots:** To be added
 
 ---
 
 ## Challenges Faced
 
-Mention any challenges you faced while building this project.
-
-Write your answer here.
+* Designing a scalable real-time multiplayer architecture
+* Managing synchronized gameplay across multiple users
+* Integrating Valkey services effectively
+* Ensuring low-latency leaderboard updates
+* Balancing AI features with real-time performance requirements
 
 ---
 
 ## Learnings
 
-Mention what you learned while building this project.
-
-Write your answer here.
+* Real-time systems design using Valkey
+* Pub/Sub communication patterns
+* Sorted Sets for ranking systems
+* Session management strategies
+* Building multiplayer applications
+* Integrating AI into interactive platforms
+* Team collaboration using Git and GitHub workflows
 
 ---
 
 ## Future Improvements
 
-Mention what you would improve if you had more time.
-
-Write your answer here.
+* Recruiter and company dashboards
+* Placement drive management
+* Coding challenge rounds
+* Voice-based HR interview rounds
+* Adaptive difficulty engine
+* Campus-wide tournaments
+* Advanced hiring analytics
 
 ---
 
 ## Final Note
 
-Use this space to add anything else you want mentors, judges, or the community to know about your project.
-
-Write your answer here.
+Interview Royale demonstrates how Valkey can power large-scale real-time competitive assessment platforms. By transforming a traditional Kahoot-style multiplayer quiz game into an interview preparation arena, we showcase practical applications of Valkey's Pub/Sub, Sorted Sets, Session Management, Caching, and Rate Limiting capabilities in a modern educational and hiring-focused environment.
