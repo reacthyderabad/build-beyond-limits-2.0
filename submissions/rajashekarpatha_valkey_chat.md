@@ -7,8 +7,16 @@
 
 **Name:** Rajashekar Patha
 **GitHub Username:** rajashekarpatha
-**LinkedIn Profile:** https://linkedin.com/in/rajashekarpatha-
-**GitHub Project Repository:** https://github.com/rajashekarpatha/valkey_cht
+**LinkedIn Profile:** https://www.linkedin.com/in/raja-shekar-patha-4519a6340/
+**GitHub Project Repository:** https://github.com/rajashekarpatha07/Valkey_chat.git
+
+**Name:** https://www.linkedin.com/in/pasha23/
+**GitHub Username:** : pasha2308
+**LinkedIn Profile:** https://www.linkedin.com/in/pasha23/
+
+**Name:** rajendar
+**GitHub Username:** : rajander
+**LinkedIn Profile:** https://www.linkedin.com/in/rajendar-gundam-881a5291/
 
 ---
 
