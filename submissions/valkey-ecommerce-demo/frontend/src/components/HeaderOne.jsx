@@ -1,8 +1,12 @@
 import React, { useEffect, useState } from "react";
 import query from "jquery";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useValkey } from "../context/ValkeyContext";
 
 const HeaderOne = () => {
+  const navigate = useNavigate();
+  const { cart, wishlist } = useValkey();
+  const [searchQuery, setSearchQuery] = useState("");
   const [scroll, setScroll] = useState(false);
   useEffect(() => {
     window.onscroll = () => {
@@ -50,6 +54,13 @@ const HeaderOne = () => {
   const handleSearchToggle = () => {
     setActiveSearch(!activeSearch);
   };
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      navigate(`/shop?q=${encodeURIComponent(searchQuery.trim())}`);
+      setActiveSearch(false);
+    }
+  };
 
   // category control support
   const [activeCategory, setActiveCategory] = useState(false);
@@ -68,7 +79,7 @@ const HeaderOne = () => {
         className={`side-overlay ${(menuActive || activeCategory) && "show"}`}
       />
       {/* ==================== Search Box Start Here ==================== */}
-      <form action='#' className={`search-box ${activeSearch && "active"}`}>
+      <form onSubmit={handleSearchSubmit} className={`search-box ${activeSearch && "active"}`}>
         <button
           onClick={handleSearchToggle}
           type='button'
@@ -80,6 +91,8 @@ const HeaderOne = () => {
           <div className='position-relative'>
             <input
               type='text'
+              value={searchQuery}
+              onChange={e => setSearchQuery(e.target.value)}
               className='form-control py-16 px-24 text-xl rounded-pill pe-64'
               placeholder='Search for a product or brand'
             />
@@ -675,7 +688,7 @@ const HeaderOne = () => {
             {/* Logo End  */}
             {/* form location Start */}
             <form
-              action='#'
+              onSubmit={handleSearchSubmit}
               className='flex-align flex-wrap form-location-wrapper'
             >
               <div className='search-category d-flex h-48 select-border-end-0 radius-end-0 search-form d-sm-flex d-none'>
@@ -699,6 +712,8 @@ const HeaderOne = () => {
                 <div className='search-form__wrapper position-relative'>
                   <input
                     type='text'
+                    value={searchQuery}
+                    onChange={e => setSearchQuery(e.target.value)}
                     className='search-form__input common-input py-13 ps-16 pe-18 rounded-end-pill pe-44'
                     placeholder='Search for a product or brand'
                   />
@@ -756,7 +771,7 @@ const HeaderOne = () => {
                   <span className='text-2xl text-gray-700 d-flex position-relative me-6 mt-6 item-hover__text'>
                     <i className='ph ph-heart' />
                     <span className='w-16 h-16 flex-center rounded-circle bg-main-600 text-white text-xs position-absolute top-n6 end-n4'>
-                      2
+                      {wishlist.items?.length || 0}
                     </span>
                   </span>
                   <span className='text-md text-gray-500 item-hover__text d-none d-lg-flex'>
@@ -767,7 +782,7 @@ const HeaderOne = () => {
                   <span className='text-2xl text-gray-700 d-flex position-relative me-6 mt-6 item-hover__text'>
                     <i className='ph ph-shopping-cart-simple' />
                     <span className='w-16 h-16 flex-center rounded-circle bg-main-600 text-white text-xs position-absolute top-n6 end-n4'>
-                      2
+                      {cart.items?.length || 0}
                     </span>
                   </span>
                   <span className='text-md text-gray-500 item-hover__text d-none d-lg-flex'>
@@ -837,7 +852,7 @@ const HeaderOne = () => {
                     >
                       <Link
                         onClick={() => setActiveIndexCat(null)}
-                        to='#'
+                        to='/shop?category=category:vegetables-fruit'
                         className='text-gray-500 text-15 py-12 px-16 flex-align gap-8 rounded-0'
                       >
                         <span className='text-xl d-flex'>
@@ -858,28 +873,28 @@ const HeaderOne = () => {
                         </h6>
                         <ul className='submenus-submenu__list max-h-300 overflow-y-auto scroll-sm'>
                           <li>
-                            <Link to='/shop'>Potato &amp; Tomato 000</Link>
+                            <Link to='/shop?category=category:vegetables-fruit'>Potato &amp; Tomato 000</Link>
                           </li>
                           <li>
-                            <Link to='/shop'>Cucumber &amp; Capsicum</Link>
+                            <Link to='/shop?category=category:vegetables-fruit'>Cucumber &amp; Capsicum</Link>
                           </li>
                           <li>
-                            <Link to='/shop'>Leafy Vegetables</Link>
+                            <Link to='/shop?category=category:vegetables-fruit'>Leafy Vegetables</Link>
                           </li>
                           <li>
-                            <Link to='/shop'>Root Vegetables</Link>
+                            <Link to='/shop?category=category:vegetables-fruit'>Root Vegetables</Link>
                           </li>
                           <li>
-                            <Link to='/shop'>Beans &amp; Okra</Link>
+                            <Link to='/shop?category=category:vegetables-fruit'>Beans &amp; Okra</Link>
                           </li>
                           <li>
-                            <Link to='/shop'>Cabbage &amp; Cauliflower</Link>
+                            <Link to='/shop?category=category:vegetables-fruit'>Cabbage &amp; Cauliflower</Link>
                           </li>
                           <li>
-                            <Link to='/shop'>Gourd &amp; Drumstick</Link>
+                            <Link to='/shop?category=category:vegetables-fruit'>Gourd &amp; Drumstick</Link>
                           </li>
                           <li>
-                            <Link to='/shop'>Specialty</Link>
+                            <Link to='/shop?category=category:vegetables-fruit'>Specialty</Link>
                           </li>
                         </ul>
                       </div>
@@ -891,7 +906,7 @@ const HeaderOne = () => {
                       }`}
                     >
                       <Link
-                        to='#'
+                        to='/shop?category=category:beverages'
                         className='text-gray-500 text-15 py-12 px-16 flex-align gap-8 rounded-0'
                       >
                         <span className='text-xl d-flex'>
@@ -912,22 +927,22 @@ const HeaderOne = () => {
                         </h6>
                         <ul className='submenus-submenu__list max-h-300 overflow-y-auto scroll-sm'>
                           <li>
-                            <Link to='/shop'>Soda &amp; Cocktail Mix </Link>
+                            <Link to='/shop?category=category:beverages'>Soda &amp; Cocktail Mix </Link>
                           </li>
                           <li>
-                            <Link to='/shop'> Sports &amp; Energy Drinks</Link>
+                            <Link to='/shop?category=category:beverages'> Sports &amp; Energy Drinks</Link>
                           </li>
                           <li>
-                            <Link to='/shop'> Non Alcoholic Drinks</Link>
+                            <Link to='/shop?category=category:beverages'> Non Alcoholic Drinks</Link>
                           </li>
                           <li>
-                            <Link to='/shop'> Packaged Water </Link>
+                            <Link to='/shop?category=category:beverages'> Packaged Water </Link>
                           </li>
                           <li>
-                            <Link to='/shop'> Spring Water</Link>
+                            <Link to='/shop?category=category:beverages'> Spring Water</Link>
                           </li>
                           <li>
-                            <Link to='/shop'> Flavoured Water </Link>
+                            <Link to='/shop?category=category:beverages'> Flavoured Water </Link>
                           </li>
                         </ul>
                       </div>
@@ -939,7 +954,7 @@ const HeaderOne = () => {
                       }`}
                     >
                       <Link
-                        to='#'
+                        to='/shop?category=category:meats-seafood'
                         className='text-gray-500 text-15 py-12 px-16 flex-align gap-8 rounded-0'
                       >
                         <span className='text-xl d-flex'>
@@ -960,16 +975,16 @@ const HeaderOne = () => {
                         </h6>
                         <ul className='submenus-submenu__list max-h-300 overflow-y-auto scroll-sm'>
                           <li>
-                            <Link to='/shop'> Fresh Meat </Link>
+                            <Link to='/shop?category=category:meats-seafood'> Fresh Meat </Link>
                           </li>
                           <li>
-                            <Link to='/shop'> Frozen Meat</Link>
+                            <Link to='/shop?category=category:meats-seafood'> Frozen Meat</Link>
                           </li>
                           <li>
-                            <Link to='/shop'> Marinated Meat</Link>
+                            <Link to='/shop?category=category:meats-seafood'> Marinated Meat</Link>
                           </li>
                           <li>
-                            <Link to='/shop'> Fresh &amp; Frozen Meat</Link>
+                            <Link to='/shop?category=category:meats-seafood'> Fresh &amp; Frozen Meat</Link>
                           </li>
                         </ul>
                       </div>
@@ -981,7 +996,7 @@ const HeaderOne = () => {
                       }`}
                     >
                       <Link
-                        to='#'
+                        to='/shop?category=category:breakfast-dairy'
                         className='text-gray-500 text-15 py-12 px-16 flex-align gap-8 rounded-0'
                       >
                         <span className='text-xl d-flex'>
@@ -1002,22 +1017,22 @@ const HeaderOne = () => {
                         </h6>
                         <ul className='submenus-submenu__list max-h-300 overflow-y-auto scroll-sm'>
                           <li>
-                            <Link to='/shop'> Oats &amp; Porridge</Link>
+                            <Link to='/shop?category=category:breakfast-dairy'> Oats &amp; Porridge</Link>
                           </li>
                           <li>
-                            <Link to='/shop'> Kids Cereal</Link>
+                            <Link to='/shop?category=category:breakfast-dairy'> Kids Cereal</Link>
                           </li>
                           <li>
-                            <Link to='/shop'> Muesli</Link>
+                            <Link to='/shop?category=category:breakfast-dairy'> Muesli</Link>
                           </li>
                           <li>
-                            <Link to='/shop'> Flakes</Link>
+                            <Link to='/shop?category=category:breakfast-dairy'> Flakes</Link>
                           </li>
                           <li>
-                            <Link to='/shop'> Granola &amp; Cereal Bars</Link>
+                            <Link to='/shop?category=category:breakfast-dairy'> Granola &amp; Cereal Bars</Link>
                           </li>
                           <li>
-                            <Link to='/shop'> Instant Noodles</Link>
+                            <Link to='/shop?category=category:breakfast-dairy'> Instant Noodles</Link>
                           </li>
                         </ul>
                       </div>
@@ -1029,7 +1044,7 @@ const HeaderOne = () => {
                       }`}
                     >
                       <Link
-                        to='#'
+                        to='/shop?category=category:frozen-foods'
                         className='text-gray-500 text-15 py-12 px-16 flex-align gap-8 rounded-0'
                       >
                         <span className='text-xl d-flex'>
@@ -1050,19 +1065,19 @@ const HeaderOne = () => {
                         </h6>
                         <ul className='submenus-submenu__list max-h-300 overflow-y-auto scroll-sm'>
                           <li>
-                            <Link to='/shop'> Instant Noodles </Link>
+                            <Link to='/shop?category=category:frozen-foods'> Instant Noodles </Link>
                           </li>
                           <li>
-                            <Link to='/shop'> Hakka Noodles</Link>
+                            <Link to='/shop?category=category:frozen-foods'> Hakka Noodles</Link>
                           </li>
                           <li>
-                            <Link to='/shop'> Cup Noodles</Link>
+                            <Link to='/shop?category=category:frozen-foods'> Cup Noodles</Link>
                           </li>
                           <li>
-                            <Link to='/shop'> Vermicelli</Link>
+                            <Link to='/shop?category=category:frozen-foods'> Vermicelli</Link>
                           </li>
                           <li>
-                            <Link to='/shop'> Instant Pasta</Link>
+                            <Link to='/shop?category=category:frozen-foods'> Instant Pasta</Link>
                           </li>
                         </ul>
                       </div>
@@ -1074,7 +1089,7 @@ const HeaderOne = () => {
                       }`}
                     >
                       <Link
-                        to='#'
+                        to='/shop?category=category:biscuits-snacks'
                         className='text-gray-500 text-15 py-12 px-16 flex-align gap-8 rounded-0'
                       >
                         <span className='text-xl d-flex'>
@@ -1095,22 +1110,22 @@ const HeaderOne = () => {
                         </h6>
                         <ul className='submenus-submenu__list max-h-300 overflow-y-auto scroll-sm'>
                           <li>
-                            <Link to='/shop'> Salted Biscuits </Link>
+                            <Link to='/shop?category=category:biscuits-snacks'> Salted Biscuits </Link>
                           </li>
                           <li>
-                            <Link to='/shop'> Marie, Health, Digestive</Link>
+                            <Link to='/shop?category=category:biscuits-snacks'> Marie, Health, Digestive</Link>
                           </li>
                           <li>
-                            <Link to='/shop'>
+                            <Link to='/shop?category=category:biscuits-snacks'>
                               {" "}
                               Cream Biscuits &amp; Wafers{" "}
                             </Link>
                           </li>
                           <li>
-                            <Link to='/shop'> Glucose &amp; Milk biscuits</Link>
+                            <Link to='/shop?category=category:biscuits-snacks'> Glucose &amp; Milk biscuits</Link>
                           </li>
                           <li>
-                            <Link to='/shop'> Cookies</Link>
+                            <Link to='/shop?category=category:biscuits-snacks'> Cookies</Link>
                           </li>
                         </ul>
                       </div>
@@ -1122,7 +1137,7 @@ const HeaderOne = () => {
                       }`}
                     >
                       <Link
-                        to='#'
+                        to='/shop?category=category:grocery-staples'
                         className='text-gray-500 text-15 py-12 px-16 flex-align gap-8 rounded-0'
                       >
                         <span className='text-xl d-flex'>
@@ -1143,25 +1158,25 @@ const HeaderOne = () => {
                         </h6>
                         <ul className='submenus-submenu__list max-h-300 overflow-y-auto scroll-sm'>
                           <li>
-                            <Link to='/shop'> Lemon, Ginger &amp; Garlic </Link>
+                            <Link to='/shop?category=category:grocery-staples'> Lemon, Ginger &amp; Garlic </Link>
                           </li>
                           <li>
-                            <Link to='/shop'> Indian &amp; Exotic Herbs</Link>
+                            <Link to='/shop?category=category:grocery-staples'> Indian &amp; Exotic Herbs</Link>
                           </li>
                           <li>
-                            <Link to='/shop'> Orangic Vegetables</Link>
+                            <Link to='/shop?category=category:grocery-staples'> Orangic Vegetables</Link>
                           </li>
                           <li>
-                            <Link to='/shop'>Orangic Fruits </Link>
+                            <Link to='/shop?category=category:grocery-staples'>Orangic Fruits </Link>
                           </li>
                           <li>
-                            <Link to='/shop'> Orangic Dry Fruits</Link>
+                            <Link to='/shop?category=category:grocery-staples'> Orangic Dry Fruits</Link>
                           </li>
                           <li>
-                            <Link to='/shop'> Orangic Dals &amp; pulses</Link>
+                            <Link to='/shop?category=category:grocery-staples'> Orangic Dals &amp; pulses</Link>
                           </li>
                           <li>
-                            <Link to='/shop'> Orangic Millet &amp; Flours</Link>
+                            <Link to='/shop?category=category:grocery-staples'> Orangic Millet &amp; Flours</Link>
                           </li>
                         </ul>
                       </div>
@@ -1473,7 +1488,7 @@ const HeaderOne = () => {
                     <span className='text-2xl text-gray-700 d-flex position-relative me-6 mt-6 item-hover__text'>
                       <i className='ph ph-heart' />
                       <span className='w-16 h-16 flex-center rounded-circle bg-main-600 text-white text-xs position-absolute top-n6 end-n4'>
-                        2
+                        {wishlist.items?.length || 0}
                       </span>
                     </span>
                     <span className='text-md text-gray-500 item-hover__text d-none d-lg-flex'>
@@ -1484,7 +1499,7 @@ const HeaderOne = () => {
                     <span className='text-2xl text-gray-700 d-flex position-relative me-6 mt-6 item-hover__text'>
                       <i className='ph ph-shopping-cart-simple' />
                       <span className='w-16 h-16 flex-center rounded-circle bg-main-600 text-white text-xs position-absolute top-n6 end-n4'>
-                        2
+                        {cart.items?.length || 0}
                       </span>
                     </span>
                     <span className='text-md text-gray-500 item-hover__text d-none d-lg-flex'>

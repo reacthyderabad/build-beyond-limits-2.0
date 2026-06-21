@@ -5,7 +5,8 @@ import BannerOne from "../components/BannerOne";
 import FeatureOne from "../components/FeatureOne";
 import PromotionalOne from "../components/PromotionalOne";
 import FlashSalesOne from "../components/FlashSalesOne";
-import ProductListOne from "../components/ProductListOne";
+import ValkeyProductGrid from "../components/ValkeyProductGrid";
+import RecommendationsSection from "../components/RecommendationsSection";
 import OfferOne from "../components/OfferOne";
 import RecommendedOne from "../components/RecommendedOne";
 import HotDealsOne from "../components/HotDealsOne";
@@ -52,8 +53,11 @@ const HomePageOne = () => {
       {/* FlashSalesOne */}
       <FlashSalesOne />
 
-      {/* ProductListOne */}
-      <ProductListOne />
+      {/* ValkeyProductGrid — live products from Valkey JSON */}
+      <ValkeyProductGrid categoryId="category:grocery" />
+
+      {/* Real-time Recommendations & Trending Products powered by Valkey sorted sets */}
+      <RecommendationsSection />
 
       {/* OfferOne */}
       <OfferOne />

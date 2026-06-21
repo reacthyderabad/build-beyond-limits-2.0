@@ -6,6 +6,8 @@ const ValkeyContext = createContext(null);
 
 export function ValkeyProvider({ children }) {
   const [cart, setCart] = useState({ items: [], subtotal: 0, itemCount: 0 });
+  const [wishlist, setWishlist] = useState({ items: [], itemCount: 0 });
+  const [compare, setCompare] = useState({ items: [], itemCount: 0 });
   const [session, setSession] = useState(null);
   const [userId, setUserId] = useState("guest:demo");
   const [valkeyStats, setValkeyStats] = useState(null);
@@ -30,7 +32,6 @@ export function ValkeyProvider({ children }) {
     }
   }, [userId, session]);
 
-  // Load cart from Valkey on mount / userId change
   const refreshCart = useCallback(async () => {
     const data = await apiFetch(`/api/cart?userId=${encodeURIComponent(userId)}`);
     if (data) {
@@ -39,7 +40,25 @@ export function ValkeyProvider({ children }) {
     }
   }, [userId, apiFetch]);
 
+  const refreshWishlist = useCallback(async () => {
+    const data = await apiFetch(`/api/wishlist?userId=${encodeURIComponent(userId)}`);
+    if (data) {
+      setWishlist(data);
+      if (data.valkeyOp) setLastValkeyOp({ op: data.valkeyOp, store: data.storedIn });
+    }
+  }, [userId, apiFetch]);
+
+  const refreshCompare = useCallback(async () => {
+    const data = await apiFetch(`/api/comparison?userId=${encodeURIComponent(userId)}`);
+    if (data) {
+      setCompare({ items: data.products || [], itemCount: data.count || 0 });
+      if (data.valkeyOp) setLastValkeyOp({ op: data.valkeyOp, store: data.storedIn });
+    }
+  }, [userId, apiFetch]);
+
   useEffect(() => { refreshCart(); }, [refreshCart]);
+  useEffect(() => { refreshWishlist(); }, [refreshWishlist]);
+  useEffect(() => { refreshCompare(); }, [refreshCompare]);
 
   // Poll Valkey stats every 5s
   useEffect(() => {
@@ -107,6 +126,75 @@ export function ValkeyProvider({ children }) {
     return data;
   };
 
+  const addToWishlist = async (product) => {
+    const data = await apiFetch("/api/wishlist/items", {
+      method: "POST",
+      body: JSON.stringify({
+        userId,
+        productId: product.id || product.productId,
+        name: product.name,
+        price: product.price?.amount || product.price,
+        image: product.images?.[0]?.url || product.image,
+      }),
+    });
+    if (data?.valkeyOp) setLastValkeyOp({ op: data.valkeyOp, store: data.storedIn });
+    await refreshWishlist();
+    return data;
+  };
+
+  const removeFromWishlist = async (productId) => {
+    const data = await apiFetch(`/api/wishlist/items/${encodeURIComponent(productId)}?userId=${encodeURIComponent(userId)}`, {
+      method: "DELETE",
+    });
+    if (data?.valkeyOp) setLastValkeyOp({ op: data.valkeyOp, store: data.storedIn });
+    await refreshWishlist();
+  };
+
+  const isInWishlist = (productId) => {
+    return wishlist.items?.some(item => item.productId === productId);
+  };
+
+  const addToCompare = async (product) => {
+    setLoading(true);
+    const productId = product.id || product.productId;
+    const data = await apiFetch("/api/comparison/add", {
+      method: "POST",
+      body: JSON.stringify({ userId, productId }),
+    });
+    if (data?.valkeyOp) setLastValkeyOp({ op: data.valkeyOp, store: data.storedIn });
+    await refreshCompare();
+    setLoading(false);
+    return data;
+  };
+
+  const removeFromCompare = async (productId) => {
+    setLoading(true);
+    const data = await apiFetch("/api/comparison/remove", {
+      method: "DELETE",
+      body: JSON.stringify({ userId, productId }),
+    });
+    if (data?.valkeyOp) setLastValkeyOp({ op: data.valkeyOp, store: data.storedIn });
+    await refreshCompare();
+    setLoading(false);
+    return data;
+  };
+
+  const clearCompare = async () => {
+    setLoading(true);
+    const data = await apiFetch("/api/comparison", {
+      method: "DELETE",
+      body: JSON.stringify({ userId }),
+    });
+    if (data?.valkeyOp) setLastValkeyOp({ op: data.valkeyOp, store: data.storedIn });
+    await refreshCompare();
+    setLoading(false);
+  };
+
+  const isInCompare = (productId) => {
+    const pid = productId?.id || productId;
+    return compare.items?.some(item => (item.id === pid || item.productId === pid));
+  };
+
   const login = async (email, password) => {
     const data = await apiFetch("/api/auth/login", {
       method: "POST",
@@ -137,8 +225,10 @@ export function ValkeyProvider({ children }) {
 
   return (
     <ValkeyContext.Provider value={{
-      cart, session, userId, valkeyStats, lastValkeyOp, loading,
+      cart, wishlist, compare, session, userId, valkeyStats, lastValkeyOp, loading,
       addToCart, removeFromCart, updateQuantity, clearCart, applyCoupon,
+      addToWishlist, removeFromWishlist, isInWishlist, refreshWishlist,
+      addToCompare, removeFromCompare, clearCompare, isInCompare, refreshCompare,
       login, logout, refreshCart, trackView, apiFetch,
     }}>
       {children}
